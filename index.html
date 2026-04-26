@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="start-screen" class="screen active">
+  <div class="stars"></div>
+  <div class="start-content">
+    <div class="logo-wrapper">
+      <div class="logo-shadow">SHADOW</div>
+      <div class="logo-main">SHADOW</div>
+      <div class="logo-sub">RUNNER</div>
+    </div>
+    <div class="tagline">Think in two timelines</div>
+    <div class="lane-preview">
+      <div class="preview-track">
+        <div class="preview-player"></div>
+        <div class="preview-shadow"></div>
+      </div>
+    </div>
+    <div class="controls-hint">
+      <div class="hint-row"><span class="key">←→</span> Change Lane &nbsp;&nbsp; <span class="key">SPACE</span> Jump</div>
+      <div class="hint-row mobile-only">Swipe ← → to change lane &nbsp;&nbsp; Tap to jump</div>
+    </div>
+    <button class="btn-play" id="btn-play">▶ PLAY</button>
+    <div class="sound-row">
+      <button class="btn-mute" id="btn-mute-start">🔊</button>
+      <span>Music</span>
+    </div>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="game-screen" class="screen">
+  <canvas id="game-canvas"></canvas>
+  <div class="hud">
+    <div class="hud-left">
+      <div class="score-label">SCORE</div>
+      <div class="score-val" id="score-display">0</div>
+    </div>
+    <div class="hud-center">
+      <div class="zone-indicator" id="zone-indicator"></div>
+      <div class="sync-bar-wrap">
+        <div class="sync-bar" id="sync-bar"></div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <button class="btn-mute small" id="btn-mute-game">🔊</button>
+      <div class="speed-label">SPD <span id="speed-display">1.0</span>x</div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div id="gameover-screen" class="screen">
+  <div class="stars"></div>
+  <div class="go-content">
+    <div class="go-title">GAME OVER</div>
+    <div class="go-reason" id="go-reason">You hit an obstacle</div>
+    <div class="go-scores">
+      <div class="go-score-block">
+        <div class="go-score-label">SCORE</div>
+        <div class="go-score-val" id="final-score">0</div>
+      </div>
+      <div class="go-score-block">
+        <div class="go-score-label">BEST</div>
+        <div class="go-score-val" id="best-score">0</div>
+      </div>
+    </div>
+    <button class="btn-play" id="btn-restart">↺ RESTART</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

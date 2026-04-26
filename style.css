@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cyan: #00f5ff;
+  --cyan-dim: #00c4cc;
+  --purple: #b347ff;
+  --purple-dim: #7a2eb8;
+  --shadow-col: #6a0dad;
+  --bg: #030a1a;
+  --bg2: #050f20;
+  --neon-glow: 0 0 10px #00f5ff, 0 0 30px #00f5ff55, 0 0 60px #00f5ff22;
+  --purple-glow: 0 0 10px #b347ff, 0 0 30px #b347ff55;
+  --gold: #ffd700;
+  --red: #ff3366;
+  --green: #39ff14;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Rajdhani', sans-serif;
+  color: #fff;
+}
+
+/* SCREENS */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.screen.active { opacity: 1; pointer-events: all; }
+
+/* STARS BG */
+.stars {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(1px 1px at 10% 15%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, #adf 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 70%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 20%, #cdf 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 55%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 80%, #adf 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 85%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 10%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 90%, #cdf 0%, transparent 100%),
+    radial-gradient(2px 2px at 33% 25%, #fff8 0%, transparent 100%),
+    radial-gradient(2px 2px at 67% 65%, #fff8 0%, transparent 100%),
+    radial-gradient(2px 2px at 15% 60%, #aaff 0%, transparent 100%),
+    var(--bg);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+/* START SCREEN */
+.start-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
+  padding: 2rem;
+}
+
+.logo-wrapper {
+  position: relative;
+  line-height: 1;
+  text-align: center;
+}
+.logo-main, .logo-shadow {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+.logo-main {
+  color: var(--cyan);
+  text-shadow: var(--neon-glow);
+  position: relative; z-index: 2;
+}
+.logo-shadow {
+  color: var(--purple);
+  text-shadow: var(--purple-glow);
+  position: absolute; top: 8px; left: 8px; z-index: 1;
+  opacity: 0.6;
+  filter: blur(1px);
+}
+.logo-sub {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1rem, 4vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.6em;
+  color: #fff;
+  opacity: 0.7;
+  margin-top: 0.2rem;
+}
+
+.tagline {
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: var(--cyan-dim);
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+/* Lane preview */
+.lane-preview {
+  width: 240px; height: 60px;
+  border: 1px solid #00f5ff33;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  background: #000a1a;
+}
+.preview-track {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 40px;
+  position: relative;
+}
+.preview-player {
+  width: 20px; height: 28px;
+  background: var(--cyan);
+  border-radius: 4px;
+  box-shadow: var(--neon-glow);
+  animation: preview-bounce 1s ease-in-out infinite alternate;
+}
+.preview-shadow {
+  width: 20px; height: 28px;
+  background: var(--purple);
+  border-radius: 4px;
+  box-shadow: var(--purple-glow);
+  opacity: 0.6;
+  animation: preview-bounce 1s ease-in-out infinite alternate;
+  animation-delay: 0.5s;
+}
+@keyframes preview-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* Controls hint */
+.controls-hint {
+  font-size: 0.85rem;
+  color: #8899bb;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.hint-row { margin: 0.2rem 0; }
+.mobile-only { display: none; }
+@media (pointer: coarse) {
+  .mobile-only { display: block; }
+}
+.key {
+  display: inline-block;
+  border: 1px solid #445566;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  color: #aaccff;
+}
+
+/* Buttons */
+.btn-play {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--bg);
+  background: var(--cyan);
+  border: none;
+  border-radius: 4px;
+  padding: 0.9rem 3rem;
+  cursor: pointer;
+  box-shadow: var(--neon-glow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-play:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px #00f5ff, 0 0 60px #00f5ff66;
+}
+.btn-play:active { transform: scale(0.97); }
+
+.sound-row {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: #667788; letter-spacing: 0.05em;
+}
+.btn-mute {
+  background: transparent; border: 1px solid #334455;
+  border-radius: 4px; padding: 4px 8px;
+  font-size: 1rem; cursor: pointer; color: #aaccff;
+  transition: border-color 0.2s;
+}
+.btn-mute:hover { border-color: var(--cyan); }
+.btn-mute.small { font-size: 0.85rem; padding: 2px 6px; }
+
+/* HUD */
+#game-canvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+}
+.hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem;
+  background: linear-gradient(to bottom, #030a1acc, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+.hud > * { pointer-events: all; }
+.hud-left, .hud-right {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-width: 80px;
+}
+.hud-right { align-items: flex-end; flex-direction: row; gap: 0.6rem; align-items: center; }
+.score-label, .speed-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #556677;
+}
+.score-val {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 12px #00f5ff88;
+  transition: transform 0.1s;
+}
+.score-val.pop { transform: scale(1.25); }
+
+.hud-center {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.zone-indicator {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-shadow: 0 0 8px var(--gold);
+  min-height: 16px;
+  text-align: center;
+}
+.sync-bar-wrap {
+  width: 120px; height: 6px;
+  background: #0a1428;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #223344;
+}
+.sync-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, var(--purple), var(--cyan));
+  border-radius: 3px;
+  transition: width 0.2s;
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* GAME OVER */
+.go-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  padding: 2rem;
+}
+.go-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  color: var(--red);
+  text-shadow: 0 0 20px var(--red), 0 0 60px #ff336688;
+  letter-spacing: 0.1em;
+  animation: flicker 2s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.6; }
+  94% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+.go-reason {
+  font-size: 0.9rem;
+  color: #667788;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.go-scores {
+  display: flex; gap: 3rem;
+}
+.go-score-block { text-align: center; }
+.go-score-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: #556677;
+  margin-bottom: 0.3rem;
+}
+.go-score-val {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: var(--neon-glow);
+}
+
+/* Shake animation */
+@keyframes shake {
+  0%   { transform: translate(0,0) rotate(0); }
+  20%  { transform: translate(-6px,4px) rotate(-1deg); }
+  40%  { transform: translate(6px,-4px) rotate(1deg); }
+  60%  { transform: translate(-4px,2px) rotate(-0.5deg); }
+  80%  { transform: translate(4px,-2px) rotate(0.5deg); }
+  100% { transform: translate(0,0) rotate(0); }
+}
+body.shake { animation: shake 0.35s ease; }
+
+/* Sync flash overlay */
+#sync-flash {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #ffffff22, transparent 70%);
+  transition: opacity 0.1s;
+}
+#sync-flash.active { opacity: 1; }
